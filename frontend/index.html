@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wikipedia Deep-Diver | RAG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#128214;</span>
+      <span>Wikipedia <strong>Deep-Diver</strong></span>
+    </div>
+    <p class="tagline">Ask anything — auto-searches top 10 Wikipedia articles and answers instantly</p>
+  </header>
+
+  <main>
+
+    <!-- Search box -->
+    <section class="card" id="search-section">
+      <div class="input-row">
+        <input
+          type="text"
+          id="question-input"
+          placeholder="Ask anything... e.g. How does a black hole form?"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') search()"
+        />
+        <button id="search-btn" onclick="search()">
+          <span id="btn-text">Search & Answer</span>
+          <span id="btn-spinner" class="spinner hidden"></span>
+        </button>
+      </div>
+      <p id="search-error" class="error-msg hidden"></p>
+    </section>
+
+    <!-- Loading status -->
+    <section id="loading-status" class="hidden status-card">
+      <div class="status-row">
+        <span class="status-dot"></span>
+        <span id="status-text">Searching Wikipedia...</span>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="hidden">
+
+      <!-- Answer -->
+      <div class="card answer-card">
+        <div class="answer-label">Answer</div>
+        <div id="answer-text" class="answer-text"></div>
+        <button class="sources-toggle" onclick="toggleSources('sources-panel', this)">
+          Show sources
+        </button>
+        <div class="sources-panel" id="sources-panel"></div>
+      </div>
+
+      <!-- Wikipedia articles used -->
+      <div class="articles-header">
+        <span id="articles-count"></span>
+      </div>
+      <div id="articles-grid" class="articles-grid"></div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Built with Wikipedia API &bull; Gemini Embeddings &bull; ChromaDB &bull; FastAPI
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

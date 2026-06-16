@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+wikipedia
+google-genai
+chromadb
+python-dotenv
+pydantic
